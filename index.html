@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="A Click Rental — Harare's premier vehicle rental service. Premium fleet, competitive rates, book in minutes."/>
+<title>A Click Rental — Premium Vehicle Rental in Harare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0A0B0D;
+    --surface: #13161B;
+    --surface-2: #1B1F26;
+    --surface-3: #242A33;
+    --border: #2A313C;
+    --border-strong: #3A4250;
+    --text: #F4F5F7;
+    --text-muted: #9AA3B2;
+    --text-dim: #626B7A;
+    --accent: #F59E0B;
+    --accent-hover: #D97706;
+    --accent-soft: rgba(245, 158, 11, 0.12);
+    --accent-glow: rgba(245, 158, 11, 0.28);
+    --success: #10B981;
+    --success-soft: rgba(16, 185, 129, 0.12);
+    --danger: #EF4444;
+    --danger-soft: rgba(239, 68, 68, 0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow: 0 8px 24px rgba(0,0,0,0.35);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,0.45);
+    --nav-h: 68px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 11, 13, 0.85);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    color: #0A0B0D; font-weight: 800;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-2); }
+  .nav-right { display: flex; gap: 8px; align-items: center; }
+  .nav-btn {
+    background: var(--accent);
+    color: #0A0B0D;
+    border: none;
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .nav-btn:hover { background: var(--accent-hover); }
+  .nav-btn.secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .nav-btn.secondary:hover { background: var(--surface-3); border-color: var(--border-strong); }
+  #userGreeting {
+    color: var(--text); font-weight: 600; font-size: 0.88rem;
+    padding: 0 6px;
+  }
+  .nav-burger {
+    display: none;
+    background: transparent; border: 1px solid var(--border);
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    align-items: center; justify-content: center;
+    color: var(--text);
+  }
+  .nav-burger:hover { background: var(--surface-2); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    padding: calc(var(--nav-h) + 48px) 24px 96px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1200px 800px at 85% 20%, rgba(245, 158, 11, 0.12), transparent 60%),
+      radial-gradient(900px 600px at 10% 80%, rgba(100, 130, 255, 0.06), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+    z-index: 0;
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.3fr 1fr;
+    gap: 48px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .hero-title .accent { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--accent);
+    color: #0A0B0D;
+    border: none;
+    padding: 13px 26px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 10px 24px var(--accent-glow); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 13px 26px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-outline:hover { background: var(--surface-2); border-color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    max-width: 540px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num { font-size: 1.85rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .stat-label { font-size: 0.8rem; color: var(--text-dim); font-weight: 500; }
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 420px;
+    justify-self: end;
+    display: grid; place-items: center;
+  }
+  .hero-visual::before,
+  .hero-visual::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+  }
+  .hero-visual::after {
+    inset: 15%;
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+  .hero-visual-inner {
+    width: 65%; aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.25), rgba(245, 158, 11, 0.05) 70%);
+    display: grid; place-items: center;
+    font-size: clamp(5rem, 10vw, 7rem);
+    position: relative;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 96px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-head { margin-bottom: 56px; max-width: 720px; }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .section-desc { color: var(--text-muted); font-size: 1rem; }
+
+  /* ── FLEET ── */
+  #fleet { background: var(--bg); }
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .car-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .car-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .car-card-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+    display: grid; place-items: center;
+    font-size: 4.5rem;
+    position: relative;
+  }
+  .car-card-img::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(245,158,11,0.08), transparent 60%);
+  }
+  .car-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .car-body { padding: 20px; }
+  .car-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .car-type {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+  .car-specs {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .spec {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .car-price {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .price-tag {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .price-period { font-size: 0.78rem; color: var(--text-dim); }
+  .rent-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .rent-btn:hover { background: var(--accent); color: #0A0B0D; border-color: var(--accent); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--surface); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .service-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    display: grid; place-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .service-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .service-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); }
+  .about-layout {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 48px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    font-size: 5rem;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .highlight {
+    display: flex; gap: 12px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .highlight-dot {
+    flex-shrink: 0;
+    width: 8px; height: 8px; margin-top: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .highlight-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .highlight-text strong { display: block; color: var(--text); font-size: 0.92rem; font-weight: 600; margin-bottom: 2px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+  }
+  .contact-info {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .info-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .info-icon {
+    flex-shrink: 0;
+    width: 38px; height: 38px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: var(--radius);
+    display: grid; place-items: center;
+    font-size: 1rem;
+  }
+  .info-label {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .info-value {
+    font-size: 0.92rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .contact-form {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text-dim); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 56px 24px 24px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; max-width: 340px; }
+  .footer-col h4 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom .drive { color: var(--accent); font-weight: 600; }
+
+  /* ── DASHBOARD / PAYMENTS SHARED ── */
+  .dash-header {
+    padding: calc(var(--nav-h) + 32px) 24px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .dash-header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .dash-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .dash-title span { color: var(--accent); }
+  .dash-welcome {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 4px;
+  }
+  .dash-body, .payments-body {
+    max-width: 1200px; margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  .dash-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .dash-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+  .dash-card-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .dash-card-val {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+  }
+  .dash-section-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead th {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td { padding: 14px 18px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  .status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-active { background: var(--success-soft); color: var(--success); }
+  .badge-completed { background: var(--accent-soft); color: var(--accent); }
+  .book-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .book-estimate {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .book-estimate .est-total { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+  /* ── PAYMENTS ── */
+  .payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+  }
+  .payment-summary, .payment-form-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .p-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .p-line {
+    display: flex; justify-content: space-between;
+    padding: 10px 0;
+    font-size: 0.92rem;
+  }
+  .p-line .label { color: var(--text-muted); }
+  .p-line .val { color: var(--text); font-weight: 500; }
+  .p-total { color: var(--accent); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+
+  .payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .pay-method {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 12px 10px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .pay-method:hover { background: var(--surface-3); }
+  .pay-method.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  .card-visual {
+    background: linear-gradient(135deg, #1F2933 0%, #0A0B0D 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    margin-bottom: 18px;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-visual::before {
+    content: "";
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  }
+  .card-chip {
+    width: 38px; height: 28px;
+    background: linear-gradient(135deg, #D4B157, #F5C542);
+    border-radius: 5px;
+    margin-bottom: 22px;
+  }
+  .card-num {
+    font-family: 'Inter', monospace;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .card-bottom {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .info-panel {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .info-panel strong { color: var(--text); font-weight: 600; }
+  .info-panel.ecocash { border-color: rgba(16, 185, 129, 0.3); }
+  .info-panel.bank { border-color: rgba(100, 130, 255, 0.3); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    max-width: 440px; width: 100%;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    background: transparent; border: none;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, color 0.15s;
+  }
+  .modal-close:hover { background: var(--surface-2); color: var(--text); }
+  .modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .modal-sub {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  .modal-tabs {
+    display: flex;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+  .modal-tab {
+    flex: 1;
+    padding: 9px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .modal-tab.active { background: var(--accent); color: #0A0B0D; font-weight: 600; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .msg {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .msg.error { display: block; background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.25); }
+  .msg.success { display: block; background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.25); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 300;
+    box-shadow: var(--shadow-lg);
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { border-color: var(--success); color: var(--success); }
+  .toast.error { border-color: var(--danger); color: var(--danger); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 960px) {
+    .hero-content { grid-template-columns: 1fr; gap: 32px; }
+    .hero-visual { max-width: 280px; margin: 0 auto; justify-self: center; }
+    .about-layout, .contact-layout, .dash-grid, .payment-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .about-visual { aspect-ratio: 16/10; font-size: 3.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .section { padding: 72px 24px; }
+  }
+
+  @media (max-width: 720px) {
+    :root { --nav-h: 60px; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    nav.nav-open .nav-links {
+      display: flex;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column; align-items: stretch;
+      padding: 12px;
+      gap: 2px;
+    }
+    nav.nav-open .nav-links a {
+      padding: 12px 14px;
+      font-size: 1rem;
+    }
+    .nav-inner { padding: 0 16px; }
+    .nav-right .nav-btn { padding: 8px 14px; font-size: 0.82rem; }
+    #userGreeting { display: none !important; }
+
+    #hero { padding: calc(var(--nav-h) + 40px) 16px 64px; min-height: auto; }
+    .hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .stat-num { font-size: 1.5rem; }
+    .hero-actions .btn-primary, .hero-actions .btn-outline {
+      flex: 1; justify-content: center; min-width: 140px;
+    }
+    .section { padding: 56px 16px; }
+    .section-head { margin-bottom: 36px; }
+    .about-highlights { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; padding-bottom: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .payment-methods { grid-template-columns: 1fr; }
+    .dash-header, .dash-body, .payments-body { padding-left: 16px; padding-right: 16px; }
+    .dash-header-inner { flex-direction: column; align-items: flex-start; }
+    thead { display: none; }
+    tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    tbody td {
+      padding: 6px 0;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+    .modal { padding: 24px; }
+    .modal-title { font-size: 1.2rem; }
+  }
+
+  @media (max-width: 400px) {
+    .nav-logo { font-size: 1rem; }
+    .nav-logo-mark { width: 26px; height: 26px; font-size: 0.9rem; }
+    .hero-tag { font-size: 0.7rem; padding: 5px 10px; }
+    .btn-primary, .btn-outline { padding: 11px 18px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goHome()">
+      <div class="nav-logo-mark">A</div>
+      <span class="nav-logo-text">Click<b style="color:var(--text);font-weight:800"> Rental</b></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="showSection('home')" class="active" id="nav-home">Home</a>
+      <a onclick="showSection('fleet')" id="nav-fleet">Fleet</a>
+      <a onclick="showSection('services')" id="nav-services">Services</a>
+      <a onclick="showSection('about')" id="nav-about">About</a>
+      <a onclick="showSection('contact')" id="nav-contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <span id="userGreeting" style="display:none"></span>
+      <button class="nav-btn secondary" id="navDashBtn" style="display:none" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="nav-btn secondary" id="navPayBtn" style="display:none" onclick="showPage('payments')">Payments</button>
+      <button class="nav-btn secondary" id="navLogoutBtn" style="display:none" onclick="logout()">Logout</button>
+      <button class="nav-btn" id="navAuthBtn" onclick="openModal()">Log in</button>
+      <button class="nav-burger" onclick="toggleNav()" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN SITE -->
+<div class="page active" id="page-main">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tag"><span class="hero-tag-dot"></span> Harare, Zimbabwe · Open today</div>
+        <h1 class="hero-title">Premium rentals,<br/><span class="accent">effortless</span> bookings.</h1>
+        <p class="hero-sub">A Click Rental puts Harare's best fleet at your fingertips. Transparent pricing, full insurance, and a booking flow that takes under two minutes.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showSection('fleet')">
+            Browse fleet
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn-outline" onclick="openModal()">Create account</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-num">120+</span><span class="stat-label">Vehicles</span></div>
+          <div class="stat-item"><span class="stat-num">5,000+</span><span class="stat-label">Happy clients</span></div>
+          <div class="stat-item"><span class="stat-num">8 yrs</span><span class="stat-label">On the road</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-inner">🚗</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="section" id="fleet">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-eyebrow">Our fleet</div>
+        <h2 class="section-title">Find the right vehicle for every trip</h2>
+        <p class="section-desc">From economy hatchbacks for city errands to 4×4s for cross-country adventures — all fully serviced and insured.</p>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-eyebrow">What we offer</div>
+        <h2 class="section-title">Services built around how you travel</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-icon">🚗</div>
+          <div class="service-name">Daily rental</div>
+          <p class="service-desc">Flexible short-term rentals for business trips, errands, or weekend getaways across Harare and beyond.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">📅</div>
+          <div class="service-name">Long-term hire</div>
+          <p class="service-desc">Monthly and weekly packages for extended stays, corporate accounts, or relocation needs.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">✈️</div>
+          <div class="service-name">Airport transfers</div>
+          <p class="service-desc">Seamless pickups and drop-offs at Robert Gabriel Mugabe International Airport, 24/7.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">👔</div>
+          <div class="service-name">Corporate hire</div>
+          <p class="service-desc">Dedicated fleet-management solutions for companies operating in Zimbabwe.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🏎️</div>
+          <div class="service-name">Chauffeur service</div>
+          <p class="service-desc">Professional, uniformed drivers for VIP events, weddings, and executive travel.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🛠️</div>
+          <div class="service-name">Roadside assistance</div>
+          <p class="service-desc">24-hour emergency roadside assistance and breakdown cover anywhere in Zimbabwe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <div class="about-layout">
+        <div class="about-visual">🏢</div>
+        <div class="about-text">
+          <div class="section-eyebrow">Who we are</div>
+          <h2 class="section-title" style="margin-bottom:16px">Harare's trusted rental partner since 2016</h2>
+          <p>Founded in 2016, <strong>A Click Rental</strong> has grown into Harare's leading vehicle rental company. We operate from our central office on <strong>Samora Machel Avenue, Harare CBD</strong> and serve thousands of satisfied customers across Zimbabwe.</p>
+          <p>Our mission is to make quality vehicle access simple, affordable, and dependable — whether you need a compact hatchback for a day or a luxury SUV for a fortnight.</p>
+          <div class="about-highlights">
+            <div class="highlight">
+              <div class="highlight-dot"></div>
+              <div class="highlight-text"><strong>Fully licensed</strong>Registered under the Zimbabwe Vehicle Rental Association.</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-dot"></div>
+              <div class="highlight-text"><strong>Insured fleet</strong>All vehicles carry comprehensive third-party cover.</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-dot"></div>
+              <div class="highlight-text"><strong>Local experts</strong>Our team knows every road in Zimbabwe.</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-dot"></div>
+              <div class="highlight-text"><strong>Flexible payment</strong>Accept USD, RTGS, EcoCash, and bank transfer.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-eyebrow">Get in touch</div>
+        <h2 class="section-title">We'd love to hear from you</h2>
+        <p class="section-desc">Questions about a booking, corporate rates, or just want directions to the office? Drop us a line.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div><div class="info-label">Address</div><div class="info-value">47 Samora Machel Ave, Harare CBD, Zimbabwe</div></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div><div class="info-label">Phone</div><div class="info-value">+263 77 123 4567<br/>+263 4 700 000</div></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div><div class="info-label">Email</div><div class="info-value">info@aclickrental.co.zw</div></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div><div class="info-label">Hours</div><div class="info-value">Mon–Fri: 07:00–19:00<br/>Sat–Sun: 08:00–16:00</div></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+            <div><div class="info-label">EcoCash</div><div class="info-value">0771 123 456</div></div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <div class="p-title" style="font-size:1.1rem;text-transform:none;letter-spacing:-0.01em;color:var(--text);margin-bottom:20px">Send a message</div>
+          <div class="form-row">
+            <div class="form-group"><label>Full name</label><input type="text" placeholder="John Moyo"/></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+          </div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="Rental enquiry"/></div>
+          <div class="form-group"><label>Message</label><textarea placeholder="How can we help?"></textarea></div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="sendMsg()">Send message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-mark">A</div>
+            <span>Click<b style="color:var(--text);font-weight:800"> Rental</b></span>
+          </div>
+          <p>Harare's trusted vehicle rental service since 2016. Premium fleet, professional service, transparent rates.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a onclick="showSection('fleet')">Our fleet</a>
+          <a onclick="showSection('services')">Services</a>
+          <a onclick="showSection('about')">About us</a>
+          <a onclick="showSection('contact')">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a>Daily rental</a>
+          <a>Long-term hire</a>
+          <a>Airport transfers</a>
+          <a>Chauffeur service</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a>Terms &amp; conditions</a>
+          <a>Privacy policy</a>
+          <a>Rental agreement</a>
+          <a>Insurance info</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 A Click Rental · Harare, Zimbabwe · All rights reserved.</p>
+        <p class="drive">Drive with confidence.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div class="page" id="page-dashboard">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div>
+        <div class="dash-title">My <span>dashboard</span></div>
+        <div class="dash-welcome" id="dashWelcome">Welcome back</div>
+      </div>
+      <button class="btn-outline" onclick="showPage('main')">← Back to site</button>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div class="dash-cards">
+      <div class="dash-card"><div class="dash-card-label">Total rentals</div><div class="dash-card-val" id="statRentals">0</div></div>
+      <div class="dash-card"><div class="dash-card-label">Active rentals</div><div class="dash-card-val" id="statActive">0</div></div>
+      <div class="dash-card"><div class="dash-card-label">Total spent</div><div class="dash-card-val" id="statSpent">$0</div></div>
+      <div class="dash-card"><div class="dash-card-label">Member since</div><div class="dash-card-val" id="statSince" style="font-size:1rem;padding-top:14px">—</div></div>
+    </div>
+    <div class="dash-grid">
+      <div>
+        <div class="dash-section-title">My rentals</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vehicle</th><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="rentalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="dash-section-title">Book a vehicle</div>
+        <div class="book-form">
+          <div class="form-group"><label>Select vehicle</label><select id="bookCar"></select></div>
+          <div class="form-group"><label>Pick-up date</label><input type="date" id="bookFrom"/></div>
+          <div class="form-group"><label>Return date</label><input type="date" id="bookTo"/></div>
+          <div class="book-estimate" id="bookEstimate">Select dates to see estimate</div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="bookVehicle()">Book now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENTS PAGE -->
+<div class="page" id="page-payments">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div>
+        <div class="dash-title">Pay<span>ments</span></div>
+        <div class="dash-welcome">Secure payment gateway</div>
+      </div>
+      <button class="btn-outline" onclick="showPage('dashboard')">← Back to dashboard</button>
+    </div>
+  </div>
+  <div class="payments-body">
+    <div class="payment-layout">
+      <div>
+        <div class="payment-summary">
+          <div class="p-title">Payment summary</div>
+          <div id="paymentLines">
+            <div class="p-line"><span class="label">Selected rental</span><span class="val" id="payRental">—</span></div>
+            <div class="p-line"><span class="label">Duration</span><span class="val" id="payDays">—</span></div>
+            <div class="p-line"><span class="label">Daily rate</span><span class="val" id="payRate">—</span></div>
+            <div class="p-line"><span class="label">Subtotal</span><span class="val" id="paySubtotal">$0</span></div>
+            <div class="p-line"><span class="label">Insurance (5%)</span><span class="val" id="payIns">$0</span></div>
+            <div class="p-line"><span class="label">VAT (14.5%)</span><span class="val" id="payVat">$0</span></div>
+          </div>
+          <div class="p-line" style="border-top:1px solid var(--border);padding-top:14px;margin-top:8px">
+            <span class="label" style="color:var(--text);font-weight:600">Total due</span>
+            <span class="p-total" id="payTotal">$0.00</span>
+          </div>
+        </div>
+        <div style="margin-top:24px">
+          <div class="dash-section-title">Payment history</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Method</th></tr></thead>
+              <tbody id="payHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="payment-form-box">
+        <div class="p-title">Choose payment method</div>
+        <div class="payment-methods">
+          <div class="pay-method selected" onclick="selectMethod(this,'card')">💳 Card</div>
+          <div class="pay-method" onclick="selectMethod(this,'ecocash')">📱 EcoCash</div>
+          <div class="pay-method" onclick="selectMethod(this,'bank')">🏦 Bank</div>
+        </div>
+
+        <div id="method-card">
+          <div class="card-visual">
+            <div class="card-chip"></div>
+            <div class="card-num" id="cardNumDisplay">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <span id="cardNameDisplay">Card holder</span>
+              <span id="cardExpDisplay">MM/YY</span>
+            </div>
+          </div>
+          <div class="form-group"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="updateCard(this,'num')"/></div>
+          <div class="form-row">
+            <div class="form-group"><label>Card holder</label><input type="text" placeholder="Full name" oninput="updateCard(this,'name')"/></div>
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5" oninput="updateCard(this,'exp')"/></div>
+          </div>
+          <div class="form-group"><label>CVV</label><input type="password" placeholder="•••" maxlength="4"/></div>
+        </div>
+
+        <div id="method-ecocash" style="display:none">
+          <div class="info-panel ecocash">
+            📱 Send EcoCash to <strong>0771 123 456</strong><br/>
+            Business name: <strong>A Click Rental (Pvt) Ltd</strong><br/>
+            Reference: your registered email
+          </div>
+          <div class="form-group"><label>EcoCash number</label><input type="tel" placeholder="07X XXX XXXX"/></div>
+          <div class="form-group"><label>Transaction reference</label><input type="text" placeholder="EcoCash reference"/></div>
+        </div>
+
+        <div id="method-bank" style="display:none">
+          <div class="info-panel bank">
+            🏦 Bank transfer details<br/>
+            Bank: <strong>CBZ Bank</strong><br/>
+            Account: <strong>12345678900</strong><br/>
+            Branch: <strong>Harare Main</strong>
+          </div>
+          <div class="form-group"><label>Your bank</label><input type="text" placeholder="Bank name"/></div>
+          <div class="form-group"><label>Transfer reference</label><input type="text" placeholder="Bank transfer reference"/></div>
+        </div>
+
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="processPayment()">Confirm payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Welcome</div>
+    <div class="modal-sub">A Click Rental — member portal</div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab('login')">Log in</div>
+      <div class="modal-tab" onclick="switchTab('register')">Register</div>
+    </div>
+    <div class="tab-content active" id="tab-login">
+      <div class="msg" id="loginMsg"></div>
+      <div class="form-group"><label>Email address</label><input type="email" id="loginEmail" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"/></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="doLogin()">Log in</button>
+    </div>
+    <div class="tab-content" id="tab-register">
+      <div class="msg" id="regMsg"></div>
+      <div class="form-row">
+        <div class="form-group"><label>First name</label><input type="text" id="regFirst" placeholder="John"/></div>
+        <div class="form-group"><label>Last name</label><input type="text" id="regLast" placeholder="Moyo"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="07X XXX XXXX"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPass" placeholder="At least 6 characters"/></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="doRegister()">Create account</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ──────────────────────────────────────────────
+//  DATABASE (localStorage)
+// ──────────────────────────────────────────────
+const DB = {
+  getUsers: () => JSON.parse(localStorage.getItem('acr_users') || '[]'),
+  saveUsers: u => localStorage.setItem('acr_users', JSON.stringify(u)),
+  getRentals: () => JSON.parse(localStorage.getItem('acr_rentals') || '[]'),
+  saveRentals: r => localStorage.setItem('acr_rentals', JSON.stringify(r)),
+  getPayments: () => JSON.parse(localStorage.getItem('acr_payments') || '[]'),
+  savePayments: p => localStorage.setItem('acr_payments', JSON.stringify(p)),
+  getSession: () => JSON.parse(localStorage.getItem('acr_session') || 'null'),
+  saveSession: s => localStorage.setItem('acr_session', JSON.stringify(s)),
+  clearSession: () => localStorage.removeItem('acr_session'),
+};
+
+// ──────────────────────────────────────────────
+//  FLEET DATA
+// ──────────────────────────────────────────────
+const FLEET = [
+  { id:1, name:'Toyota Corolla', type:'Sedan', icon:'🚗', price:45, badge:'Popular', seats:5, fuel:'Petrol', trans:'Auto' },
+  { id:2, name:'Toyota Hilux', type:'Pickup truck', icon:'🛻', price:80, badge:'4×4', seats:5, fuel:'Diesel', trans:'Manual' },
+  { id:3, name:'Mercedes C-Class', type:'Luxury sedan', icon:'🏎️', price:150, badge:'Luxury', seats:5, fuel:'Petrol', trans:'Auto' },
+  { id:4, name:'Honda CR-V', type:'SUV', icon:'🚙', price:90, badge:'Family', seats:7, fuel:'Petrol', trans:'Auto' },
+  { id:5, name:'Toyota Vitz', type:'Hatchback', icon:'🚘', price:30, badge:'Economy', seats:5, fuel:'Petrol', trans:'Auto' },
+  { id:6, name:'Land Cruiser', type:'SUV 4×4', icon:'🚜', price:200, badge:'Premium', seats:8, fuel:'Diesel', trans:'Auto' },
+  { id:7, name:'Toyota Quantum', type:'Minibus', icon:'🚐', price:110, badge:'Group', seats:14, fuel:'Diesel', trans:'Manual' },
+  { id:8, name:'BMW 3 Series', type:'Sport sedan', icon:'🏎️', price:170, badge:'Sport', seats:5, fuel:'Petrol', trans:'Auto' },
+];
+
+// ──────────────────────────────────────────────
+//  RENDER FLEET
+// ──────────────────────────────────────────────
+function renderFleet() {
+  const g = document.getElementById('fleetGrid');
+  g.innerHTML = FLEET.map(c => `
+    <div class="car-card">
+      <div class="car-card-img">
+        <span class="car-badge">${c.badge}</span>
+        ${c.icon}
+      </div>
+      <div class="car-body">
+        <div class="car-name">${c.name}</div>
+        <div class="car-type">${c.type}</div>
+        <div class="car-specs">
+          <span class="spec">👥 ${c.seats} seats</span>
+          <span class="spec">⛽ ${c.fuel}</span>
+          <span class="spec">⚙️ ${c.trans}</span>
+        </div>
+        <div class="car-price">
+          <div>
+            <div class="price-tag">$${c.price}</div>
+            <div class="price-period">per day</div>
+          </div>
+          <button class="rent-btn" onclick="rentCar(${c.id})">Rent now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function rentCar(id) {
+  const s = DB.getSession();
+  if (!s) { openModal(); showToast('Please log in to rent a vehicle','error'); return; }
+  const car = FLEET.find(c => c.id === id);
+  document.getElementById('bookCar').value = id;
+  showPage('dashboard');
+  showToast(`${car.name} selected — choose your dates.`);
+}
+
+// ──────────────────────────────────────────────
+//  PAGE NAVIGATION
+// ──────────────────────────────────────────────
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  window.scrollTo(0, 0);
+  closeMobileNav();
+  if (p === 'dashboard') loadDashboard();
+  if (p === 'payments') loadPayments();
+}
+
+function showSection(id) {
+  showPage('main');
+  setTimeout(() => {
+    const el = document.getElementById(id === 'home' ? 'hero' : id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  closeMobileNav();
+}
+
+function goHome() { showSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function toggleNav() { document.getElementById('mainNav').classList.toggle('nav-open'); }
+function closeMobileNav() { document.getElementById('mainNav').classList.remove('nav-open'); }
+
+// ──────────────────────────────────────────────
+//  AUTH
+// ──────────────────────────────────────────────
+function openModal() { document.getElementById('authModal').classList.add('active'); }
+function closeModal() { document.getElementById('authModal').classList.remove('active'); }
+
+function switchTab(t) {
+  document.querySelectorAll('.modal-tab').forEach((el, i) => el.classList.toggle('active', (i === 0 && t === 'login') || (i === 1 && t === 'register')));
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  msg.className = 'msg';
+  if (!email || !pass) { msg.className = 'msg error'; msg.textContent = 'Please fill in all fields.'; return; }
+  const users = DB.getUsers();
+  const user = users.find(u => u.email === email && u.password === btoa(pass));
+  if (!user) { msg.className = 'msg error'; msg.textContent = 'Invalid email or password.'; return; }
+  DB.saveSession(user);
+  updateNav(user);
+  closeModal();
+  showToast(`Welcome back, ${user.firstName}!`, 'success');
+}
+
+function doRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const msg = document.getElementById('regMsg');
+  msg.className = 'msg';
+  if (!first || !last || !email || !phone || !pass) { msg.className = 'msg error'; msg.textContent = 'All fields are required.'; return; }
+  if (pass.length < 6) { msg.className = 'msg error'; msg.textContent = 'Password must be at least 6 characters.'; return; }
+  const users = DB.getUsers();
+  if (users.find(u => u.email === email)) { msg.className = 'msg error'; msg.textContent = 'An account with this email already exists.'; return; }
+  const newUser = { id: Date.now(), firstName: first, lastName: last, email, phone, password: btoa(pass), joined: new Date().toLocaleDateString('en-GB') };
+  users.push(newUser);
+  DB.saveUsers(users);
+  DB.saveSession(newUser);
+  updateNav(newUser);
+  closeModal();
+  showToast(`Account created — welcome, ${first}!`, 'success');
+}
+
+function logout() {
+  DB.clearSession();
+  updateNav(null);
+  showPage('main');
+  showToast('Logged out successfully.');
+}
+
+function updateNav(user) {
+  const greeting = document.getElementById('userGreeting');
+  const authBtn = document.getElementById('navAuthBtn');
+  const dashBtn = document.getElementById('navDashBtn');
+  const payBtn = document.getElementById('navPayBtn');
+  const logoutBtn = document.getElementById('navLogoutBtn');
+  if (user) {
+    greeting.textContent = 'Hi, ' + user.firstName;
+    greeting.style.display = 'block';
+    authBtn.style.display = 'none';
+    dashBtn.style.display = 'inline-flex';
+    payBtn.style.display = 'inline-flex';
+    logoutBtn.style.display = 'inline-flex';
+  } else {
+    greeting.style.display = 'none';
+    authBtn.style.display = 'inline-flex';
+    dashBtn.style.display = 'none';
+    payBtn.style.display = 'none';
+    logoutBtn.style.display = 'none';
+  }
+}
+
+// ──────────────────────────────────────────────
+//  DASHBOARD
+// ──────────────────────────────────────────────
+function loadDashboard() {
+  const s = DB.getSession();
+  if (!s) { showPage('main'); openModal(); return; }
+  document.getElementById('dashWelcome').textContent = `Welcome back, ${s.firstName} ${s.lastName}`;
+  document.getElementById('statSince').textContent = s.joined;
+  populateBookCar();
+  refreshRentalTable();
+}
+
+function populateBookCar() {
+  const sel = document.getElementById('bookCar');
+  sel.innerHTML = FLEET.map(c => `<option value="${c.id}">${c.name} — $${c.price}/day</option>`).join('');
+}
+
+function refreshRentalTable() {
+  const s = DB.getSession();
+  const all = DB.getRentals().filter(r => r.userId === s.id);
+  document.getElementById('statRentals').textContent = all.length;
+  document.getElementById('statActive').textContent = all.filter(r => r.status === 'Active').length;
+  const spent = all.reduce((a, r) => a + r.total, 0);
+  document.getElementById('statSpent').textContent = '$' + spent.toFixed(0);
+
+  const tbody = document.getElementById('rentalTableBody');
+  if (!all.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-dim);padding:32px">No rentals yet — book your first ride.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = all.map(r => `
+    <tr>
+      <td data-label="Vehicle">${r.carName}</td>
+      <td data-label="From">${r.from}</td>
+      <td data-label="To">${r.to}</td>
+      <td data-label="Amount" style="color:var(--accent);font-weight:600">$${r.total}</td>
+      <td data-label="Status"><span class="status-badge badge-${r.status.toLowerCase()}">${r.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+function bookVehicle() {
+  const s = DB.getSession();
+  const carId = +document.getElementById('bookCar').value;
+  const from = document.getElementById('bookFrom').value;
+  const to = document.getElementById('bookTo').value;
+  if (!from || !to) { showToast('Please select pick-up and return dates', 'error'); return; }
+  const days = Math.ceil((new Date(to) - new Date(from)) / 86400000);
+  if (days <= 0) { showToast('Return date must be after pick-up date', 'error'); return; }
+  const car = FLEET.find(c => c.id === carId);
+  const total = days * car.price;
+  const rental = { id: Date.now(), userId: s.id, carId, carName: car.name, from, to, days, total, status: 'Active', created: new Date().toLocaleDateString('en-GB') };
+  const rentals = DB.getRentals();
+  rentals.push(rental);
+  DB.saveRentals(rentals);
+  refreshRentalTable();
+  document.getElementById('bookFrom').value = '';
+  document.getElementById('bookTo').value = '';
+  document.getElementById('bookEstimate').textContent = 'Select dates to see estimate';
+  showToast(`${car.name} booked for ${days} day(s) — $${total}`, 'success');
+}
+
+['bookCar','bookFrom','bookTo'].forEach(id => {
+  document.addEventListener('change', e => { if (e.target && e.target.id === id) updateEstimate(); });
+});
+
+function updateEstimate() {
+  const carId = +document.getElementById('bookCar').value;
+  const from = document.getElementById('bookFrom').value;
+  const to = document.getElementById('bookTo').value;
+  const est = document.getElementById('bookEstimate');
+  if (carId && from && to) {
+    const days = Math.ceil((new Date(to) - new Date(from)) / 86400000);
+    if (days > 0) {
+      const car = FLEET.find(c => c.id === carId);
+      est.innerHTML = `${days} day(s) × $${car.price} = <span class="est-total">$${days * car.price}</span>`;
+    }
+  }
+}
+
+// ──────────────────────────────────────────────
+//  PAYMENTS
+// ──────────────────────────────────────────────
+let currentPaymentRental = null;
+
+function loadPayments() {
+  const s = DB.getSession();
+  if (!s) { showPage('main'); openModal(); return; }
+  const rentals = DB.getRentals().filter(r => r.userId === s.id && r.status === 'Active');
+  if (rentals.length > 0) {
+    const r = rentals[rentals.length - 1];
+    currentPaymentRental = r;
+    const ins = r.total * 0.05;
+    const vat = r.total * 0.145;
+    const total = r.total + ins + vat;
+    document.getElementById('payRental').textContent = r.carName;
+    document.getElementById('payDays').textContent = r.days + ' days';
+    document.getElementById('payRate').textContent = '$' + (r.total / r.days);
+    document.getElementById('paySubtotal').textContent = '$' + r.total.toFixed(2);
+    document.getElementById('payIns').textContent = '$' + ins.toFixed(2);
+    document.getElementById('payVat').textContent = '$' + vat.toFixed(2);
+    document.getElementById('payTotal').textContent = '$' + total.toFixed(2);
+  }
+  loadPayHistory(s.id);
+}
+
+function loadPayHistory(uid) {
+  const pays = DB.getPayments().filter(p => p.userId === uid);
+  const tbody = document.getElementById('payHistoryBody');
+  if (!pays.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:24px">No payments yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = pays.map(p => `
+    <tr>
+      <td data-label="Date">${p.date}</td>
+      <td data-label="Description">${p.description}</td>
+      <td data-label="Amount" style="color:var(--accent);font-weight:600">$${p.amount.toFixed(2)}</td>
+      <td data-label="Method"><span style="color:var(--text-muted);font-size:0.85rem">${p.method}</span></td>
+    </tr>
+  `).join('');
+}
+
+function selectMethod(el, method) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  ['card','ecocash','bank'].forEach(m => document.getElementById('method-'+m).style.display = m === method ? 'block' : 'none');
+}
+
+function processPayment() {
+  const s = DB.getSession();
+  if (!currentPaymentRental) { showToast('No active rental to pay for', 'error'); return; }
+  const total = currentPaymentRental.total * 1.195;
+  const method = document.querySelector('.pay-method.selected').textContent.trim().split(' ').slice(1).join(' ');
+  const payment = {
+    id: Date.now(), userId: s.id,
+    description: `${currentPaymentRental.carName} (${currentPaymentRental.days} days)`,
+    amount: total, method,
+    date: new Date().toLocaleDateString('en-GB')
+  };
+  const pays = DB.getPayments();
+  pays.push(payment);
+  DB.savePayments(pays);
+  const rentals = DB.getRentals();
+  const idx = rentals.findIndex(r => r.id === currentPaymentRental.id);
+  if (idx > -1) { rentals[idx].status = 'Completed'; DB.saveRentals(rentals); }
+  currentPaymentRental = null;
+  loadPayments();
+  showToast(`Payment of $${total.toFixed(2)} successful!`, 'success');
+}
+
+function updateCard(el, field) {
+  if (field === 'num') {
+    let v = el.value.replace(/\D/g,'').substring(0,16);
+    el.value = v.replace(/(.{4})/g,'$1 ').trim();
+    document.getElementById('cardNumDisplay').textContent = el.value || '•••• •••• •••• ••••';
+  }
+  if (field === 'name') document.getElementById('cardNameDisplay').textContent = el.value.toUpperCase() || 'CARD HOLDER';
+  if (field === 'exp') document.getElementById('cardExpDisplay').textContent = el.value || 'MM/YY';
+}
+
+// ──────────────────────────────────────────────
+//  UTILS
+// ──────────────────────────────────────────────
+function sendMsg() { showToast("Message sent — we'll be in touch soon.", 'success'); }
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Close modal when clicking backdrop
+document.getElementById('authModal').addEventListener('click', e => {
+  if (e.target.id === 'authModal') closeModal();
+});
+
+// ──────────────────────────────────────────────
+//  INIT
+// ──────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  renderFleet();
+  const s = DB.getSession();
+  if (s) updateNav(s);
+  const today = new Date().toISOString().split('T')[0];
+  const bf = document.getElementById('bookFrom');
+  const bt = document.getElementById('bookTo');
+  if (bf) bf.min = today;
+  if (bt) bt.min = today;
+});
+</script>
+</body>
+</html>
